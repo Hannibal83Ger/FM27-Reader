@@ -1,0 +1,545 @@
+# GPL-3.0-or-later; FMLibreEditor / tozmoz, upstream commit eaa444bee864abdc74d91353fead6805162dad33.
+# Layout originally mapped by barak14/fm-editor (GPL-3.0-or-later).
+# Modified for public FM27-Reader 2.0: removed narrative examples; values unchanged.
+edition = 27
+
+[player]
+uid = 0x294
+full_name = 0x2C8
+first_name = 0x2D8
+last_name = 0x2E0
+common_name = 0x2E8
+date_of_birth = 0x310
+current_ability = 0x264
+potential_ability = 0x266
+nation = 0x2F0
+relations = 0x300
+team = 0x130
+
+person_block = 0x288
+person_block_shifts = [0x0, 0xF8]
+gender = 0x2A1
+made_by_game = 0x2A0
+city_of_birth = 0x308
+last_club = 0x390
+left_last_club = 0x3A4
+last_fee = 0x244
+
+height = 0x22E
+match_sharpness = 0x258
+condition = 0x25C
+jadedness = 0x25A
+morale = 0x26C
+traits = 0x348
+injuries = 0xF8
+transfer_value = 0x234
+asking_price = 0x238
+home_reputation = 0x25E
+current_reputation = 0x260
+world_reputation = 0x262
+international_caps = 0x3BC
+international_goals = 0x3BE
+u21_caps = 0x3C0
+u21_goals = 0x3C1
+contract = 0x330
+positions = 0x150
+personality = 0x2F8
+
+[player.attributes]
+corners = 0x17A
+crossing = 0x15F
+dribbling = 0x160
+finishing = 0x161
+first_touch = 0x175
+free_kicks = 0x182
+heading = 0x162
+long_shots = 0x163
+long_throws = 0x17D
+marking = 0x164
+passing = 0x166
+penalty_taking = 0x167
+tackling = 0x168
+technique = 0x176
+aggression = 0x18C
+anticipation = 0x170
+bravery = 0x18A
+composure = 0x193
+concentration = 0x194
+decisions = 0x171
+determination = 0x192
+flair = 0x179
+leadership = 0x187
+off_the_ball = 0x165
+positioning = 0x173
+teamwork = 0x17B
+vision = 0x169
+work_rate = 0x17C
+acceleration = 0x181
+agility = 0x18D
+balance = 0x189
+jumping_reach = 0x186
+natural_fitness = 0x191
+pace = 0x185
+stamina = 0x184
+strength = 0x183
+aerial_reach = 0x16B
+command_of_area = 0x16C
+communication = 0x16D
+eccentricity = 0x17E
+handling = 0x16A
+kicking = 0x16E
+one_on_ones = 0x172
+punching = 0x180
+reflexes = 0x174
+rushing_out = 0x17F
+throwing = 0x16F
+consistency = 0x18B
+dirtiness = 0x188
+important_matches = 0x18E
+injury_proneness = 0x18F
+versatility = 0x190
+left_foot = 0x177
+right_foot = 0x178
+
+[contract]
+owner = 0x08
+wage = 0x20
+signed = 0x44
+expires = 0x48
+joined = 0x4C
+squad_status = 0x54
+listing = 0x57
+squad_number = 0x5D
+team = 0x10
+senior_team = 0x18
+job = 0x26
+clauses = 0x68
+competition_bonuses = 0x80
+loyalty_bonus = 0x38
+happiness = 0x5A
+playing_time_happiness = 0x5C
+unhappiness = 0x30
+contract_type = 0xC3
+size = 0xC8
+cleared = [0x28, 0x98, 0xA0]
+
+[pool]
+chunks = 0x00
+first_free = 0x18
+free = 0x20
+used = 0x24
+slot_size = 0x28
+first_chunk = 0x2C
+later_chunks = 0x30
+
+[names]
+lists_before_players = [0x38, 0x30, 0x28]
+entry_size = 0x18
+id = 0x08
+nation = 0x0C
+weight = 0x0E
+
+[cluster]
+current_date = 0x848
+
+[staff]
+uid = 0x10C
+full_name = 0x140
+first_name = 0x150
+last_name = 0x158
+common_name = 0x160
+nation = 0x168
+personality = 0x170
+date_of_birth = 0x188
+contract = 0x1A8
+home_reputation = 0xD4
+current_reputation = 0xD6
+world_reputation = 0xD8
+current_ability = 0xDA
+potential_ability = 0xDC
+person_block = 0x100
+person_block_shifts = [0x0, 0x340]
+gender = 0x119
+unsackable = 0x3FC
+
+[staff.attributes]
+attacking = 0x32
+defending = 0x33
+fitness = 0x34
+goalkeeping = 0x2B
+possession = 0x35
+tactical = 0x37
+technical = 0x36
+set_pieces = 0x43
+determination = 0x1D
+motivating = 0x2F
+people_management = 0x2E
+judging_ability = 0x2C
+judging_potential = 0x2D
+judging_staff = 0x42
+negotiating = 0x41
+tactical_knowledge = 0x31
+data_analysis = 0x3C
+physiotherapy = 0x30
+sports_science = 0x3F
+
+[staff.ratings]
+working_with_youngsters = 0x1C
+authority = 0x14
+
+[injury]
+kind = 0x08
+team = 0x18
+started = 0x20
+longest = 0x28
+shortest = 0x2A
+kind_name = 0x18
+
+[relation]
+target = 0x00
+target_kind = 0x0A
+relation = 0x0B
+count = 0x08
+value = 0x0C
+size = 0x10
+
+[cohesion]
+list = 0x18
+size = 0x08
+index = 0x00
+kind = 0x04
+value = 0x05
+club_index = 0x08
+
+[concern]
+about = 0x08
+category = 0x19
+wording = 0x14
+flags = 0x1B
+player_person = 0x290
+
+[ban]
+list = 0x18
+started = 0x10
+marker = 0x16
+matches = 0x1C
+
+[retirement]
+planned = 0x30
+by_person = 0x90
+person = 0x00
+date = 0x0C
+player_person = 0x290
+
+[game]
+class = "game_plugin::GAME_UI"
+loads = 0x100
+
+[selection]
+class = "simatch::PREPARED_TACTICS_CREATOR_ARRAY"
+list = 0x08
+slots = 0x28
+count = 26
+player_person = 0x290
+
+[tactic]
+in_possession = 0x118
+out_of_possession = 0x438
+slot_size = 0x48
+role = 0x40
+position = 0x00
+style = 0x100
+pairing = 0x79C
+
+[tactics]
+tree = "msvc"
+managers = 0x20
+teams = 0x00
+key = 0x20
+value = 0x28
+team_id = 0x08
+tactics = 0x1010
+current = 0x1028
+instructions = 0xE0
+
+[familiarity]
+tree = "msvc"
+record = 0x100
+area_step = 0x20
+area_index = 0x18
+shapes = 0xC0
+managers = 0x40
+club = 0x78
+players = 0x60
+person = 0x20
+history = 0x28
+player_person = 0x290
+
+[loan]
+record = 0x338
+contract = 0x00
+others = [0x08, 0x10, 0x18]
+class = "db::LOAN_CONTRACT"
+
+[loan.terms]
+flags = 0xB0
+option_fee = 0xC0
+monthly_fee = 0xCC
+unused_fee = 0xD0
+
+[team]
+club = 0x30
+kind = 0x28
+age_limit = 0x2C
+players = 0x38
+captain = 0x88
+vice_captain = 0x90
+reputation = 0xA8
+manager = 0x80
+competition = 0x50
+
+[heap]
+block_sizes = [144, 160, 192, 224, 256, 288, 320, 384, 448, 512]
+largest_block = 4096
+string_step = 8
+
+[club]
+uid = 0x0C
+name = 0xC0
+short_name = 0xC8
+women = 0xB9
+teams = 0x18
+info = 0x100
+finance = 0x150
+medical_staff = 0x60
+coaching_staff = 0x78
+scouting_staff = 0x90
+director_of_football = 0x148
+nation = 0xE8
+linked_teams = 0x30
+relations = 0x48
+attendance_record = 0xB0
+attendance = 0x68
+min_attendance = 0x6C
+max_attendance = 0x70
+foreground_colour = 0xA0
+background_colour = 0xA8
+
+[stadium]
+team_pointer = 0x78
+name = 0x40
+capacity = 0x7C
+seating = 0x80
+used = 0x84
+expansion = 0x8C
+owner = 0x90
+
+[sponsorship]
+club_list = 0x130
+entry_size = 24
+start = 0x00
+end = 0x04
+total = 0x08
+per_season = 0x0C
+percent = 0x10
+reputation = 0x12
+kind = 0x14
+
+[club_info]
+season_tickets = 0xC0
+founded = 0xD8
+social_media = 0xF8
+supporter_mix = 0x106
+supporter_traits = 0x114
+training = 0x120
+youth_facilities = 0x12B
+youth_coaching = 0x12C
+youth_recruitment = 0x12D
+
+[club_finance]
+balance = 0x0C
+transfer_budget = 0x7C4
+total_wage_budget = 0x808
+wage_budget = 0x814
+ticket_price = 0x864
+corporate = 0x8A9
+class = "db::CLUB_FINANCE"
+periods = [0x278, 0x390, 0x4A8, 0x5C0]
+
+[nation]
+uid = 0x0C
+name = 0x18
+
+[city]
+uid = 0x0C
+name = 0x18
+nation = 0x20
+
+[competition]
+uid = 0x0C
+name = 0x40
+short_name = 0x48
+nation = 0x60
+
+[prize_money]
+stage = "sicomps::LEAGUE_STAGE"
+future_stage = "sicomps::FUTURE_STAGE"
+settings = "sicomps::LEAGUE_SETTINGS"
+competition = 0x70
+stage_settings = 0xF0
+future_settings = 0x90
+by_position = 0x1E0
+stage_id = 0x48
+subs_rule = 0x146
+win = 0x148
+win_again = 0x14C
+draw = 0x150
+loss = 0x154
+
+[national]
+container_uid = 0x0C
+container_teams = 0x18
+container_women = 0xB9
+container_nation = 0x170
+nation_code = 0x28
+nation_men = 0x108
+nation_women = 0x110
+youth_rating = 0x86A
+youth_rating_copy = 0x86C
+game_importance = 0x87C
+game_importance_copy = 0x87D
+fa_financial_power = 0x882
+fa_financial_power_copy = 0x883
+fa_patience = 0x885
+container_record = 0xB0
+attendance = 0x68
+min_attendance = 0x6C
+max_attendance = 0x70
+economic_factor = 0x1F0
+state_of_development = 0x1EC
+
+[national.details]
+founded = 0x868
+medical_staff = 0x60
+coaching_staff = 0x78
+scouting_staff = 0x90
+continent = 0xF0
+continent_name = 0x18
+staff_contracts = 0x1B0
+national_contract = 0x10
+ranking_points = 0x274
+rankings = 0x278
+
+[transfers]
+manager_class = "TRANSFER_MANAGER"
+offers = 0x20
+due = 0x50
+due_flag = 0x68
+offer_class = "FULL_TRANSFER_OFFER"
+offer_size = 0xD0
+offer_one = 0x08
+offer_flags = 0x30
+offer_person = 0x38
+offer_buyer = 0x40
+offer_buyer_again = 0x48
+offer_seller = 0x50
+offer_fee = 0x58
+offer_number = 0x5C
+offer_count = 0x60
+offer_unset = [0x64, 0x68]
+offer_accepted = 0x6C
+offer_moved = 0x70
+offer_made = 0x74
+offer_lapses = 0x78
+offer_move_day = 0x7C
+offer_later = 0x80
+offer_state = 0x8D
+offer_kind = 0x86
+offer_payment = 0xA8
+payment_size = 0xD0
+payment_next_sale = 0xC4
+payment_profit = 0xC5
+entry_size = 0x48
+entry_one = 0x00
+entry_contract = 0x10
+entry_number = 0x28
+entry_no_amount = 0x2C
+entry_date = 0x38
+entry_state = 0x3E
+entry_one_again = 0x3F
+entry_agreed = 0x40
+entry_kind = 0x41
+due_size = 0x10
+due_person = 0x00
+due_day = 0x08
+due_number = 0x0C
+player_offer_numbers = 0x320
+player_entries = 0x328
+record_size = 0x28
+
+[transfers.loan]
+offer_class = "LOAN_OFFER"
+offer_size = 0x128
+offer_cleared = [0xB0, 0xB8, 0xC0, 0xC8, 0xD0, 0xD8, 0xE0, 0xE8]
+offer_flags = 0xF8
+offer_wage = [0x100, 0x108]
+offer_unused_fee = 0x104
+offer_option_fee = 0x110
+offer_fee_kind = 0x124
+contract_fee_kind = 0xF7
+offer_unset = [0x114]
+offer_usual = [[0x87, 1], [0x88, 0]]
+offer_usual_zero = [0x118]
+offer_share = [0x120, 0x122]
+offer_length = 0x10C
+contract_length = 0xE8
+contract_size = 0x100
+contract_status_again = 0x56
+contract_wage_again = 0xD4
+contract_cleared = [0x28, 0x30, 0x60, 0x68]
+contract_unset = [0xC4, 0xC8, 0xD8, 0xDC, 0xE0]
+contract_zero = [0xE4]
+
+[rules]
+competition_class = "sicomps::ACTUAL_COMP"
+competition_db = 0x120
+competition_record = 0x38
+competition_group = 0x370
+db_competition = 0xB0
+group_nation_rules = 0x1E0
+nation_fixture_rules = 0x60
+fixture_next = 0x68
+fixture_squad_rules = 0x70
+fixture_registration = 0x18
+registration_size = 0x40
+registration_competition = 0x14
+registration_key = 0x18
+registration_most = 0x26
+rule_size = 0x20
+rule_condition = 0x00
+rule_competition = 0x04
+rule_value = 0x18
+rule_kind = 0x1C
+rule_compare = 0x1E
+container_rules = 0x570
+container_files = 0x588
+kind_anchor = "all_foreign_players_in_squad"
+
+[fixture]
+class = "sicomps::FIXTURE"
+home = 0x08
+away = 0x10
+day = 0x4C
+subs_rule = 0x3E
+competition_entry = 0x20
+entry_competition = 0x18
+
+[next_sale]
+class = "db::NEXT_SALE_PERCENTAGE_INFO"
+size = 0x28
+player = 0x08
+player_again = 0x0C
+club = 0x10
+fee = 0x18
+state = 0x20
+percentage = 0x22

@@ -1,0 +1,36 @@
+# FM27-Reader 2.0
+
+Eigenständiger experimenteller, lokaler **Nur-Lese-Reader** für Football Manager 27, auch für LEO Coach. Keine Spiel-/Save-Änderung, keine Injektion, kein Tunnel, keine Telemetrie und keine automatische Plugin-Installation. [English / vollständige Befehle](README.md)
+
+## Daten und Grenzen
+
+- Windows x64, Game Pass 27.2.1+2536568 (0.9.2701.0), exakte PE-Build-Prüfung. Andere Builds sind nicht pauschal unterstützt.
+- Live-Kader, Attribute, Vertrags-, Taktik-, Aufstellungs- und Familiarity-Kandidaten. Einzelne Abgleiche mit der Oberfläche erfolgten privat; nicht alle Rohfelder oder Arbeitskopien sind bestätigt. Community-Mappings bleiben TEST / COMMUNITY.
+- Trainingskalender benötigt einen unabhängigen, manuell erfassten Bildschirmbeleg für drei Wochen. Unbekannte Rohcodes werden nicht umgedeutet; weitere Wochen bleiben Kandidaten.
+- Save über fmsave 0.22.0 (separate Installation). Save-Join-UID, native Unique-ID und Live-Person-ID sind verschiedene Schlüssel; Spielerzuordnung nur mit eindeutiger ID, Name und Geburtsdatum sowie Klub/Team. Live-Karriere-UUID ist nicht belegt.
+- MatchLens v0.9.2 als getrennte Quelle: vollständige FMLENS2-2.13-Archive verlustfrei, SHA-256-dedupliziert, SQLite-Katalog; Positions-/Ereignisdaten nur soweit dekodierbar. Rohcodes bleiben erhalten. Framing-gültige Dateien mit Decoderlücken werden RAW_FRAMING_ONLY archiviert; offene oder unvollständige Dateien werden übersprungen.
+- Kein blindes Verknüpfen zwischen MatchLens und Save, keine Zusicherung fehlender Daten, individueller Anweisungen oder Standards. Keine fremden Spielstände oder Matchdaten enthalten.
+
+## Start
+
+Python 3.12+ (getestet 3.14). Optional fmsave mit `python -m pip install -r requirements.txt`. Alle Ausgaben in einen **persönlichen Ordner außerhalb des Repositories**. Befehle und Witnessformat im [englischen README](README.md).
+
+    python reader20.py --help
+    python calendar20.py --help
+    python uid_bridge.py --help
+    python matcharchive.py --help
+    python -m unittest discover -v
+
+MatchLens separat über den [offiziellen Release v0.9.2](https://github.com/osnsyc/FMMatchLens/releases/tag/v0.9.2) installieren. Keine DLLs oder Spielmaterial enthalten. Quellordner und privates Archivziel explizit angeben. `--fast-known` überspringt unveränderte indizierte Dateien; `--report` prüft alle SHA-256. `--summary` liefert eine leichte Übersicht.
+
+## Lizenz
+
+GPL-3.0-or-later; die GPL-Profile stammen aus FMLibreEditor (gepinnt), die MIT-Projekte sind separat attribuiert. [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md). Keine offizielle Verbindung zu Sports Interactive/SEGA.
+
+
+### Live-MatchLens-HTTP (optional)
+
+    python analysis_live.py --club-uid <NATIVE_CLUB_UID>
+    python analysis_live.py --club-uid <NATIVE_CLUB_UID> --raw --out "<PRIVATE_DIR>/live-match.json"
+
+Der tatsächliche LEO-Liveadapter liest vier freigegebene GET-Pfade an 127.0.0.1:16726, ohne Weiterleitungen, Schreibzugriff oder Remote-Host. Match-ID und menschlich kontrollierter Klub werden geprüft; Rohfelder und unbekannte Ereigniscodes bleiben bei `--raw` erhalten. Ereignisnamen sind TEST / COMMUNITY. Die API-Stichprobe ist kein vollständiges Spielarchiv. JSON ausschließlich privat halten.

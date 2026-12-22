@@ -1,0 +1,45 @@
+# GPL-3.0-or-later; FMLibreEditor / tozmoz, upstream commit eaa444bee864abdc74d91353fead6805162dad33.
+# Layout originally mapped by barak14/fm-editor (GPL-3.0-or-later).
+# Modified for public FM27-Reader 2.0: removed narrative examples; values unchanged.
+name = "FM27 0.9.2701.0 (Game Pass)"
+edition = 27
+storefront = "gamePass"
+package_version = "0.9.2701.0"
+
+current_date = 0x54019E0
+
+retirement_manager = 0x5451BB0
+
+game_ui = 0x545F8B8
+
+tactics_manager = 0x5451C60
+training_manager = 0x544E420
+
+prize_money = true
+
+sponsorships = true
+
+squad_rules = true
+
+[plugin]
+size_of_image = 0x178F4000
+link_timestamp = 0x6B1BD113
+
+[arrays]
+players = 0x545ECF8
+staff = 0x545ED40
+clubs = 0x545EEB0
+
+[national_teams]
+men = 0x545EDA0
+women = 0x545EDB8
+
+[layout.club_finance]
+corporate = 0x8AD
+
+[layout.tactics]
+tactics = 0x1018
+current = 0x1030
+
+[layout.familiarity]
+club = 0x98
