@@ -2,6 +2,10 @@
 
 Eigenständiger experimenteller, lokaler **Nur-Lese-Reader** für Football Manager 27, auch für LEO Coach. Keine Spiel-/Save-Änderung, keine Injektion, kein Tunnel, keine Telemetrie und keine automatische Plugin-Installation. [English / vollständige Befehle](README.md)
 
+## Urheberschaft und KI-Transparenz
+
+Projektidee, Fußballphilosophie, Anforderungen, inhaltliche Ausrichtung und Projektplanung stammen aus menschlicher Arbeit. Die Implementierung und ein großer Teil des eigenen Quellcodes wurden mit KI-Coding-Assistenten unter menschlicher Anleitung, Prüfung und Praxistests erstellt. Die KI-Unterstützung wird transparent offengelegt; das Konzept und die Planung werden nicht der KI zugeschrieben. Externe Komponenten behalten ihre jeweiligen Urheber- und Lizenzhinweise.
+
 ## Daten und Grenzen
 
 - Windows x64, Game Pass 27.2.1+2536568 (0.9.2701.0), exakte PE-Build-Prüfung. Andere Builds sind nicht pauschal unterstützt.
