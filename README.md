@@ -61,3 +61,7 @@ Public regression tests use invented bytes and identities only. Private live dev
     python analysis_live.py --club-uid <NATIVE_CLUB_UID> --raw --out "<PRIVATE_DIR>/live-match.json"
 
 The actual LEO adapter uses only four GET paths on fixed loopback 127.0.0.1:16726 (status, metadata, current and momentum/events). No redirects, write endpoints or remote host option. Before/after match identity and the human-controlled club are checked. The normalized projection is available through `analysis_live.capture(club_uid)`; `capture_raw(club_uid)` also preserves the returned raw endpoint values, including unknown fields and event codes. An event-label mapping is **TEST / COMMUNITY**. These are bounded, non-atomic snapshots, not the complete archive. Use the finished FMLENS2 collector for exhaustive recorded frames, and keep the raw JSON private.
+
+
+## Experimental source update / Experimenteller Quellcode
+[Source preview, provenance and limits](experimental/README.md)

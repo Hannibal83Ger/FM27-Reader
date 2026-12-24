@@ -38,3 +38,7 @@ GPL-3.0-or-later; die GPL-Profile stammen aus FMLibreEditor (gepinnt), die MIT-P
     python analysis_live.py --club-uid <NATIVE_CLUB_UID> --raw --out "<PRIVATE_DIR>/live-match.json"
 
 Der tatsächliche LEO-Liveadapter liest vier freigegebene GET-Pfade an 127.0.0.1:16726, ohne Weiterleitungen, Schreibzugriff oder Remote-Host. Match-ID und menschlich kontrollierter Klub werden geprüft; Rohfelder und unbekannte Ereigniscodes bleiben bei `--raw` erhalten. Ereignisnamen sind TEST / COMMUNITY. Die API-Stichprobe ist kein vollständiges Spielarchiv. JSON ausschließlich privat halten.
+
+
+## Experimental source update / Experimenteller Quellcode
+[Source preview, provenance and limits](experimental/README.md)
