@@ -261,24 +261,34 @@ def block(a,b,count,r):
             for _ in range(n):
                 p = dict(slot=r.u(),playerId=r.v(),side=SIDES[r.b()])
                 p['x'],p['y'] = r.unpack('hh')
-                r.u()
-                r.u()
+                # MatchLens v0.9.2 ArchiveFrameCodec: quantized native movement.
+                p['speedCentimetersPerSecond'], angle = r.u(), r.u()
+                check(0 <= p['speedCentimetersPerSecond'] <= 65535 and 0 <= angle <= 361)
+                p['angleDegrees'] = None if angle == 361 else angle
                 fields(r,p,((1 << 44)-1) ^ (1 << 36))
-                r.u()
+                p['distanceM'] = r.v()
+                check(0 <= p['distanceM'] <= 16777216)
                 players.append(p)
         else:
             for p in players:
                 p['x'] += r.v()
                 p['y'] += r.v()
                 m = r.b()
+                check(m <= 15)
                 if m & 4:
-                    r.u()
+                    p['speedCentimetersPerSecond'] += r.v()
+                    check(0 <= p['speedCentimetersPerSecond'] <= 65535)
                 if m & 8:
-                    r.u()
+                    delta = r.v()
+                    check(-181 <= delta <= 180)
+                    prior = 361 if p['angleDegrees'] is None else p['angleDegrees']
+                    angle = (prior + delta + 362) % 362
+                    p['angleDegrees'] = None if angle == 361 else angle
                 if m & 1:
                     fields(r,p,r.u())
                 if m & 2:
-                    r.u()
+                    p['distanceM'] += r.v()
+                    check(0 <= p['distanceM'] <= 16777216)
         common,n = r.u(),r.u()
         check(common <= len(events) and common+n <= 8192)
         del events[common:]

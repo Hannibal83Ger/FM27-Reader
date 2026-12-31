@@ -82,3 +82,6 @@ Der tatsächliche LEO-Liveadapter liest vier freigegebene GET-Pfade an 127.0.0.1
 
 ## Experimental source update / Experimenteller Quellcode
 [Source preview, provenance and limits](experimental/README.md)
+
+### Native Bewegungsdaten (2.13)
+Frame- und finale Spielerprojektion behalten `speedCentimetersPerSecond`, `angleDegrees` (null bei explizit unbekannter Richtung) und quantisierte kumulierte `distanceM` entsprechend dem [v0.9.2 Frame-Codec](https://github.com/osnsyc/FMMatchLens/blob/v0.9.2/src/FMMatchLens.Plugin/Services/ArchiveFrameCodec.cs). Es sind native Archivbeobachtungen, keine aus XY berechneten Schätzwerte oder Spielerattribute. Private Vollframe-Prüfung mit positiven Bewegungswerten; drei reale Archive ergeben unveränderte bisherige Projektionen. Bereits zwischengespeicherte Auswertungen müssen neu gelesen werden; Originalarchive bleiben unverändert. v0.10.0 ändert das Format von 2.13 auf 2.18; 2.14–2.18 bleiben in dieser Version bewusst nicht freigegeben.

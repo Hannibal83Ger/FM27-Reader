@@ -111,3 +111,6 @@ The actual LEO adapter uses only four GET paths on fixed loopback 127.0.0.1:1672
 
 ## Experimental source update / Experimenteller Quellcode
 [Source preview, provenance and limits](experimental/README.md)
+
+### Native movement (2.13)
+The frame and final player projection now retains `speedCentimetersPerSecond`, `angleDegrees` (null if explicitly unknown), and quantized cumulative `distanceM` using the pinned [v0.9.2 frame codec](https://github.com/osnsyc/FMMatchLens/blob/v0.9.2/src/FMMatchLens.Plugin/Services/ArchiveFrameCodec.cs). These are archive-native observations, not estimates from XY or a player attribute. A private full-frame scan confirmed positive movement samples and preserved the entire previous projection on three real archives. Existing cached summary files need a new read to expose additional fields; archive bytes are unchanged. The v0.10.0 format changes from 2.13 to 2.18; this release does not accept or claim 2.14–2.18 archives.
