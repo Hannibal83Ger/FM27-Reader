@@ -141,3 +141,12 @@ Reads 22 ordered in/out-of-possession slots, role duties, instruction masks and 
     python training_calendar_reader.py "<OWNED_SAVE_COPY>.fm" --club-uid <NATIVE_CLUB_UID> --week YYYY-MM-DD
 
 Reports seven ordered days and three sessions per day with native raw code, upstream enumeration (unchanged) and optional independently observed German UI label plus English gloss. On build 27.2.1+2536568, a complete 21-cell visual week comparison and a one-cell before/after save test confirmed 300 (Rest) to 301 (Recovery), with every other cell unchanged. Also observed codes 100 (Geheimtraining, unlike the community mapping), 102, 107, 108, 200, 402, 500. These observations apply only to the exact tested build; they do not imply attendance, actual workload, effectiveness or a verified label on another build. Source: [fmsave training data](https://github.com/rhiever/fmsave/blob/main/src/fmsave/models/training.py), [FM27 trainer calendar reference](https://github.com/SemHiel2003/fm27-trainer). The save copy and captured UI are private.
+
+
+### Saved training rating-like sequence (experimental, read-only)
+
+    python training_rating_sequence.py "<OWNED_SAVE_COPY>.fm" --club-uid <NATIVE_CLUB_UID> [--include-loans] [--details]
+
+On FM27 27.2.1+2536568 and fmsave 0.26.3, the saved training manager contains a bounded counted table with a selector, marker and four float values per record. Structurally verified in three private revisions (52/54/54 rows); each selector is joined through the same-save unambiguous player record index before reporting a native UID. On an independent same-date in-game comparison, the last float matched 10 of 17 visible player training ratings within 0.011. The other seven did not match; the field is therefore **rating-like history candidate only**, not the current displayed training rating, and sample dates/workload remain unverified. Unknown or ambiguous tables fail closed. No private records published. Source for the training manager section and selector semantics: [fmsave training reader](https://github.com/rhiever/fmsave/blob/main/src/fmsave/readers/training.py). The four-value table is independently observed in user-owned saves; its semantics are not asserted by upstream.
+
+The optional per-player detail also preserves upstream save-only raw condition, signed fatigue, match sharpness and configured individual training intensity. These are separate fields, not actual training workload or current medical readiness.

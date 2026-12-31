@@ -112,3 +112,12 @@ Liest 22 geordnete MB-/OB-Slots, Rollen, PI-Masken und rohe Markierungsdaten, Me
     python training_calendar_reader.py "<EIGENE_SAVE_KOPIE>.fm" --club-uid <NATIVE_VEREINS_UID> --week YYYY-MM-DD
 
 Sieben geordnete Tage mit je drei Einheiten, Rohcode, unveraenderter Upstream-Enum und separat beobachtetem deutschen UI-Label. Auf Build 27.2.1+2536568 wurde eine komplette sichtbare Woche (21 Zellen) abgeglichen; kontrollierte einzelne Aenderung 300 (Pause) zu 301 (Erholung) bei 20 identischen anderen Zellen. Zusaetzlich beobachtet: 100 (Geheimtraining, abweichend von der Community-Liste), 102, 107, 108, 200, 402, 500. Keine Uebertragung auf andere Builds, keine Aussage zu absolviertem Training, realer Belastung oder Wirkung. Quellen: [fmsave Training](https://github.com/rhiever/fmsave/blob/main/src/fmsave/models/training.py), [FM27 Trainer](https://github.com/SemHiel2003/fm27-trainer). Keine privaten Saves oder UI-Aufnahmen publiziert.
+
+
+### Gespeicherte trainingsnotenartige Viererfolge (experimentell, lesend)
+
+    python training_rating_sequence.py "<EIGENE_SAVE_KOPIE>.fm" --club-uid <NATIVE_VEREINS_UID> [--include-loans] [--details]
+
+FM27 27.2.1+2536568 und fmsave 0.26.3: Im Trainingsmanager eine gezaehlte Tabelle mit Selector, Marker und vier Float-Werten je Zeile. Strukturell in drei privaten Revisionen bestaetigt (52/54/54 Zeilen); native Spieler-UID nur ueber den eindeutigen Index desselben Saves. Im gleichdatigen Ingame-Abgleich entsprach der letzte Float 10 von 17 sichtbaren Trainingsnoten innerhalb 0,011. Sieben Abweichungen: **nur Kandidat fuer einen Notenverlauf**, keine verifizierte aktuelle Bildschirmnote, keine gesicherten Stichprobendaten oder reale Trainingsbelastung. Unbekannte/mehrdeutige Tabellen werden abgelehnt. Keine privaten Daten publiziert. Quelle fuer Trainingsmanager/Selector: [fmsave Training Reader](https://github.com/rhiever/fmsave/blob/main/src/fmsave/readers/training.py); Viererfolge eigenstaendig in eigenen Saves beobachtet, Semantik nicht durch Upstream bestaetigt.
+
+Optionale Spielerdetails enthalten zusaetzlich die unveraenderten Save-Rohwerte fuer Kondition, signierte Ermuedung, Spielpraxis und eingestellte individuelle Trainingsintensitaet. Diese sind keine tatsaechliche Trainingsbelastung oder aktuelle medizinische Freigabe.
