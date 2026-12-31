@@ -70,7 +70,8 @@ def records(path):
                 data = d.decompress(data, size+1)
                 check(d.eof and not d.unused_data)
             check(len(data) == size and zlib.crc32(data) == crc)
-            yield kind, (a,b,count,Reader(data))
+            chunk=Reader(data);chunk.record_offset=start;chunk.compressed_length=length
+            yield kind, (a,b,count,chunk)
         else:
             length, crc = r.unpack('II')
             data = r.take(length)
@@ -228,12 +229,15 @@ def ratings(r, players):
         r.take((m >> 19).bit_count())
 
 
-def block(a,b,count,r):
+def block(a,b,count,r,*,include_rating=False,rating_model=None):
     teams = {s:{} for s in SIDES}
     players = []
     events = []
     tick = display = period = z = 0
     context = [[],[],{}]
+    if include_rating:
+        from rating_research import RatingResearch
+        rating_decoder=RatingResearch(rating_model)
     for i in range(count):
         flags = r.b()
         check(flags <= 31 and (i or flags & 3 == 3))
@@ -300,12 +304,14 @@ def block(a,b,count,r):
                 r.u()
                 r.u()
                 r.u()
-        ratings(r,players)
+        if include_rating:rating=rating_decoder.read(r,players)
+        else:ratings(r,players)
         marker = r.b()
         check(marker in (0,1,3))
         tactical = tactics(Reader(r.take(r.u())),context) if marker == 3 else None
         check((i or tick == a) and (i < count-1 or tick == b))
-        yield tick,display,period,possession,z,width,length,teams,players,events,tactical
+        base=(tick,display,period,possession,z,width,length,teams,players,events,tactical)
+        yield base+(rating,) if include_rating else base
     check(r.i == len(r.data))
 
 def tactics(r,context):
