@@ -130,25 +130,40 @@ def metadata(r, info, delta):
         assignment()
         assignment()
         names = [strings[r.u()] for _ in range(6)]
+        # Public MatchLens v0.9.2 ArchiveMetadataCodec; preserve typed fields formerly skipped.
+        def signed_nullable():return r.v() if r.b() else None
+        profile = None
         if r.b():
-            skip(7)
-            r.string()
-            skip(8)
+            profile = {k:signed_nullable() for k in ('weeklyWage','heightCm','condition','morale','currentAbility','potentialAbility','currentReputation')}
+            profile['dateOfBirth'] = r.string() or None
+            profile['nationUid'] = nullable()
+            profile['bodyType'] = signed_nullable()
+            profile['guideValueGbp'] = nullable()
+            for k in ('internationalApps','internationalGoals','youthApps','youthGoals','matchSharpness'):
+                profile[k]=signed_nullable()
+            season = None
             if r.b():
-                for _ in range(8):
+                season = {}
+                for k in ('Friendly','League','Cup','OtherCompetition','International','ClubTotal','Unknown','InternationalTotal'):
+                    stats=None
                     if r.b():
-                        skip(14)
-                        if r.b():
-                            skip(42)
+                        stats={n:signed_nullable() for n in "RatingSumTimes10 Minutes Starts SubstituteAppearances Appearances Goals Assists GoalsConceded PenaltyAttempts PenaltiesScored PlayerOfMatchAwards RedCards YellowCards CleanSheets".split()}
+                        stats['Detailed']={n:signed_nullable() for n in "TeamGoals TeamGoalsConceded Wins Losses PassesAttempted PassesCompleted TacklesAttempted TacklesWon HeadersAttempted HeadersWon Dribbles Fouls Fouled Shots ShotsOnTarget ErrorsLeadingToGoal DistanceKmTimes10 Offsides OpenPlayCrossesCompleted KeyPasses KeyTackles Interceptions ChancesCreated Blocks PossessionLost PossessionWon ExpectedGoalsTimes100 ExpectedAssistsTimes100 Clearances GoalsOutsideBox OpenPlayCrossesAttempted ShotsOutsideBox GoalsPreventedTimes100 Sprints ProgressivePasses PressesAttempted PressesWon OpenPlayKeyPasses NonPenaltyExpectedGoalsTimes100 CrossesAttempted CrossesCompleted HeadersLost".split()} if r.b() else None
+                    season[k]=stats
+            profile['seasonStats']=season
+        attributes = None
         if r.b():
-            for _ in range(4):
-                for _ in range(r.u()):
-                    r.u()
-                    r.u()
-            r.take(8)
+            attributes={}
+            for group in ('technical','mental','physical','goalkeeping'):
+                entries={};n=r.u();check(n<=1024)
+                for _ in range(n):
+                    label=strings[r.u()];check(label is not None and label not in entries)
+                    entries[label]=r.v()
+                attributes[group]=entries
+            attributes['traitBitsHex']=hex(r.unpack('Q')[0])
         key = (side,pid)
         check(key not in info or info[key]['uid'] == uid)
-        info[key] = dict(slot=slot,uid=uid,name=names[3],
+        info[key] = dict(slot=slot,uid=uid,name=names[3],profile=profile,attributes=attributes,firstName=names[0],secondName=names[1],commonName=names[2],shirtName=names[4],
                          shirtNumber=shirt if type(shirt) is int and 1<=shirt<=999 else None,
                          squadNumber=squad_no if type(squad_no) is int and 1<=squad_no<=999 else None,
                          position=position_label)
@@ -472,6 +487,9 @@ def summarize(stream,expected_id=None,*,cancel=None):
         source=info[key] if uid else {}
         row = dict(p,uid=uid,name=source.get("name"),shirtNumber=source.get("shirtNumber"),
                    squadNumber=source.get("squadNumber"),position=source.get("position"),
+                   date_of_birth=(source.get("profile") or {}).get("dateOfBirth"),
+                   profile=source.get("profile"),attributes=source.get("attributes"),
+                   first_name=source.get("firstName"),second_name=source.get("secondName"),common_name=source.get("commonName"),shirt_name=source.get("shirtName"),
                    **history.get(key,{'samples':0}))
         row['outside'] = outside[key]
         row['heat'] = [[*cell,n] for cell,n in heat[key].items()] if uid else []

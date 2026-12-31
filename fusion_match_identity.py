@@ -35,7 +35,16 @@ def compare(archive, players, clubs, fixtures, career_id, save_date):
         names={norm(getattr(player,k,None)) for k in ('name','full_name','common_name')}
         if not norm(row.get('name')) or norm(row['name']) not in names:
             unresolved.append({'match_uid':uid,'reason':'NAME_MISMATCH'});continue
-        matches.append({'match_uid':uid,'save_join_uid':player.uid,'native_unique_id':player.unique_id,'side':row['side'],'slot':row['slot']})
+        observed=row.get('date_of_birth'); dob_status='UNAVAILABLE'
+        if observed:
+            try: archive_dob=date.fromisoformat(observed)
+            except (TypeError,ValueError):
+                unresolved.append({'match_uid':uid,'reason':'UNRECOGNIZED_MATCH_BIRTH_DATE'});continue
+            saved_dob=getattr(player,'birth_date',None)
+            if saved_dob is not None and archive_dob!=saved_dob:
+                unresolved.append({'match_uid':uid,'reason':'BIRTH_DATE_MISMATCH'});continue
+            if saved_dob is not None:dob_status='EXACT'
+        matches.append({'match_uid':uid,'save_join_uid':player.uid,'native_unique_id':player.unique_id,'side':row['side'],'slot':row['slot'],'birth_date_evidence':dob_status})
     club_index=unique_index(clubs,'unique_id'); club_joins=unique_index(clubs,'uid')
     h,a=(archive['teams'][s] for s in ('home','away'))
     hc,ac=(club_index.get(x.get('clubUid')) for x in (h,a))
@@ -51,7 +60,7 @@ def compare(archive, players, clubs, fixtures, career_id, save_date):
         else:fixture_status='MISSING_OR_AMBIGUOUS_FIXTURE'
     return {'schema':'leo.fusion.match-identity.v1','career_id_from_save':career_id,'career_binding':'NOT_INDEPENDENTLY_PROVEN','date':str(day),
             'fixture_status':fixture_status,'fixture':fixture,'matched':matches,'unresolved':unresolved,
-            'identity_evidence':'native unique ID and normalized exact name; no birth date in match roster',
+            'identity_evidence':'native unique ID and normalized exact name; birth date cross-checked whenever present',
             'ready_for_automatic_career_merge':False}
 
 

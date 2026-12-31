@@ -29,6 +29,15 @@ Preserves additional raw MatchLens v0.9.2 role-instruction, applicability, perso
 
     python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
 
+## Archive profiles and career evidence
+
+The MatchLens 2.13 decoder preserves recorded birth dates, name components (excluding local portrait paths), player profiles, attributes and season-statistic slots. The match-identity bridge cross-checks birth dates where present and refuses mismatches. Private regression: three archives, 132 player observations matching native Unique ID, name and birth date; previous projections unchanged. This is not a claim about current scouting visibility or the current save state.
+
+The career evidence utility groups local save revisions by the native career ID checked by fmsave across two metadata sections. Optionally checks Hall of Fame raw career/person-ID pairs against uniquely indexed staff birth dates ([fmsave issue #209](https://github.com/rhiever/fmsave/issues/209)). Private tests found 16 files, 3 native groups, and strong Hall of Fame corroboration with some reported contradictions. IDs are 32-bit and may collide; automatic career merges remain disabled.
+
+    python career_evidence.py "<SAVE_1>.fm" "<SAVE_2>.fm"
+    python career_evidence.py "<PRIVATE_SAVE>.fm" --hall
+
 ## Special-purpose readers
 
 ### NXGN youth awards

@@ -29,6 +29,15 @@ MatchLens v0.9.2: Rollen-Anweisungen, Geltungsbereiche, persoenliche Overrides u
 
     python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
 
+## Archivprofile und Karrierebelege
+
+Der MatchLens-2.13-Decoder erhält zusätzlich aufgezeichnete Geburtsdaten, Namensbestandteile (ohne lokale Portraitpfade), Spielerprofilfelder, Attribute und Saisonstatistik-Slots. Der UID-Abgleich prüft vorhandene Geburtsdaten und lehnt Widersprüche ab. Drei private Archiv-Regressionsprüfungen: 132 Spielerbeobachtungen mit nativer Unique-ID, Name und Geburtsdatum übereinstimmend; bisherige Projektionen unverändert.
+
+Karrierebelege: gruppiert Save-Revisionen über die durch fmsave in zwei Metadatenabschnitten abgeglichene native Karriere-ID; optional zusätzlicher Hall-of-Fame-Rohpaar-Abgleich mit eindeutigen Staff-UIDs und Geburtsdaten ([fmsave #209](https://github.com/rhiever/fmsave/issues/209)). Privat 16 Dateien und 3 native Gruppen geprüft; die Hall-of-Fame-Bestätigung weist auch Widersprüche separat aus. 32-Bit-IDs können kollidieren, keine automatische Karriere-Verschmelzung.
+
+    python career_evidence.py "<SAVE_1>.fm" "<SAVE_2>.fm"
+    python career_evidence.py "<PRIVATE_SAVE>.fm" --hall
+
 ## Spezialreader
 
 **NXGN-Jugendrangliste:** Kreuzabgleich einer gespeicherten 50er-News-Liste mit dem separat gespeicherten Award-Podium und eindeutiger Spieleridentität inklusive Altersprüfung. Historisch 50 unterschiedliche Spieler privat bestätigt. Wenn die News nicht mehr vorhanden ist, bleibt der Reader bei `NO_VERIFIED_RANKING`; keine Rekonstruktion fehlender Plätze. CA/PA und Klub sind Werte des Erfassungszeitpunkts. Optional explizite lokale SQLite-Archivierung ohne Überschreiben widersprüchlicher Ranglisten. `--summary` gibt nur Anzahlen aus.
