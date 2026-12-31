@@ -29,6 +29,23 @@ MatchLens v0.9.2: Rollen-Anweisungen, Geltungsbereiche, persoenliche Overrides u
 
     python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
 
+## Spezialreader
+
+**NXGN-Jugendrangliste:** Kreuzabgleich einer gespeicherten 50er-News-Liste mit dem separat gespeicherten Award-Podium und eindeutiger Spieleridentität inklusive Altersprüfung. Historisch 50 unterschiedliche Spieler privat bestätigt. Wenn die News nicht mehr vorhanden ist, bleibt der Reader bei `NO_VERIFIED_RANKING`; keine Rekonstruktion fehlender Plätze. CA/PA und Klub sind Werte des Erfassungszeitpunkts. Optional explizite lokale SQLite-Archivierung ohne Überschreiben widersprüchlicher Ranglisten. `--summary` gibt nur Anzahlen aus.
+
+    python nxgn_reader.py "<PRIVATE_SAVE>.fm" --summary
+    python nxgn_reader.py --self-test
+
+**Individualtraining (experimentell):** Intensität, schwächerer Fuß, IP-Rollenblöcke, Zusatzfokus und OB-Rolle als Rohdaten bzw. begrenzte Kandidaten. Grundlage: [fmsave #151](https://github.com/rhiever/fmsave/issues/151) auf demselben Build; 159 Spielerbeobachtungen in zwei privaten Save-Revisionen mit eindeutig erkannten Trainingsblöcken. Nicht bestätigte Codes bleiben roh, tatsächliche Trainingsnote/Belastung und sämtliche Rollen-/Positionsbedeutungen sind noch nicht vollständig abgesichert. Der Klubparameter ist die interne Save-Klub-UID.
+
+    python individual_training_reader.py "<PRIVATE_SAVE>.fm" --club-uid <SAVE_CLUB_UID> --include-loans
+
+**Statischer Trainingskatalog:** Python 3.14+; liest die installierte training.fmf und deren JSB-Member. Privat 59 Trainingsdefinitionen und 99 Senioren-Standardpläne bestätigt. Keine Spielassets im Repository und keine Annahme verifizierter Kalender-Rohcodes. `--details` zeigt lokale statische Daten.
+
+    python training_static_reader.py "<LOCAL_GAME_INSTALL>/data/game_simulation/training.fmf"
+
+Der private FMSkynet-Stand umfasst auch geprüfte native Taktik- und Standarddatei-Writer. Dieses öffentliche Repository bleibt bewusst ein Nur-Lese-Reader-Quellcode-Preview; es verändert FM nicht.
+
 ## Start
 
 Python 3.12+ (getestet 3.14). Optional fmsave mit `python -m pip install -r requirements.txt`. Alle Ausgaben in einen **persönlichen Ordner außerhalb des Repositories**. Befehle und Witnessformat im [englischen README](README.md).

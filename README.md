@@ -29,6 +29,29 @@ Preserves additional raw MatchLens v0.9.2 role-instruction, applicability, perso
 
     python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
 
+## Special-purpose readers
+
+### NXGN youth awards
+
+Reads a retained 50-person youth-award list by cross-checking the news record against the separately stored award-history podium, then resolving every native person identity and applying an age gate. A historical private extraction yielded all 50 distinct ranks; later saves without the qualifying news record correctly return `NO_VERIFIED_RANKING`. No missing ranking is reconstructed. Player ability and club fields describe the capture date, not necessarily the award date. Optional local SQLite archiving is explicit and refuses to overwrite a contradictory ranking. By default JSON is printed locally; `--summary` omits names and IDs.
+
+    python nxgn_reader.py "<PRIVATE_SAVE>.fm" --summary
+    python nxgn_reader.py --self-test
+
+### Individual training (experimental)
+
+Reads checked candidate records for intensity, weaker-foot development, in-possession role entries, additional focus and out-of-possession role. The decoder uses the exact FM27 build and public same-build controlled evidence ([fmsave issue #151](https://github.com/rhiever/fmsave/issues/151)), and cross-checks the upstream intensity/weak-foot result. Two private save revisions yielded 159 player observations with uniquely identified training blocks. Only explicitly witnessed codes are labelled; role/position semantics, trait activity, training ratings and workload are not generally verified. Raw fields are not proof of actual training attendance. The club argument is a save-join club UID, not necessarily the native club UID.
+
+    python individual_training_reader.py "<PRIVATE_SAVE>.fm" --club-uid <SAVE_CLUB_UID> --include-loans
+
+### Installed training catalogue / FMF directory
+
+Python 3.14+ uses standard-library Zstandard to read the installed `training.fmf` without changing it. The bounded JSB parser returns native static training definitions, categories and preset schedules. On the privately checked local build it found 59 sessions and 99 senior presets. Names, limits and indicators are static data, not verified mappings for every saved calendar code. No game assets are bundled; `--details` prints local data only. The FMF directory helper reads bounded member metadata, not arbitrary package payloads.
+
+    python training_static_reader.py "<LOCAL_GAME_INSTALL>/data/game_simulation/training.fmf"
+
+The full private FMSkynet project additionally has independently assessed native tactic and set-piece file-writing capabilities. This public repository is a read-only reader preview; it does not distribute the writer or alter the game.
+
 ## Quick start
 
 Python 3.12+ (3.14 tested). Optional save integration: `python -m pip install -r requirements.txt`. Source files otherwise use the standard library. Run these from the checked-out project; choose your own private local output directory, **outside the repository**. Existing output JSON files are never overwritten.
