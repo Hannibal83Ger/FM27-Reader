@@ -13,7 +13,7 @@ class DirectoryError(ValueError): pass
 def require(test):
     if not test:raise DirectoryError("Directory not recognized or inconsistent")
 
-def parse_directory(data):
+def parse_directory(data, *, allow_leading_unreferenced=False):
     require(35<len(data)<=FILE_LIMIT and data.startswith(HEADER))
     offset=struct.unpack_from("<Q",data,9)[0]+18
     require(35<=offset<=len(data)-4 and data[offset:offset+4]==FRAME)
@@ -52,15 +52,21 @@ def parse_directory(data):
         for _ in range(number()):directory(prefix+label()+"/",level+1)
     directory("",0)
     require(pos==len(raw) and bool(members))
-    end=0
-    for v in sorted(members.values(),key=lambda x:x["relative_offset"]):
+    ordered=sorted(members.values(),key=lambda x:x["relative_offset"])
+    end=ordered[0]["relative_offset"]
+    gap=end
+    if gap:
+        require(allow_leading_unreferenced and gap>40 and data[26:34]==struct.pack("<II",16,16)
+                and data[offset-9:offset]==b"\x02\x01fmf.\x08\x00\x00")
+    for v in ordered:
         require(v["relative_offset"]==end)
         end+=v["stored_bytes"]
     require(end+35==offset)
     return {"extension":".fmf","sha256":hashlib.sha256(data).hexdigest(),
             "evidence":"directory_only","archive_title":title,"members":members,
             "tactic_members":[x for x in members if x.casefold().endswith(".tac")],
-            "payload_decoded":False,"active_tactic":None}
+            "payload_decoded":False,"active_tactic":None,
+            **({"leading_unreferenced_bytes":gap} if allow_leading_unreferenced else {})}
 
 def inspect_file(path):
     path=Path(path)
