@@ -13,7 +13,9 @@ MAX_RECORD=2_000_000
 MAX_SHAPES=256
 MAX_OPTIONS=64
 LOCK=RLock()
-AREAS=('Passing Style','Build Up','Chance Creation','In Possession Shape','Line of Engagement','Pressing Intensity')
+PREVIOUS_SESSION_CODE_LABELS=('Passing Style','Build Up','Chance Creation','In Possession Shape','Line of Engagement','Pressing Intensity')
+AREAS=('Line of Engagement','Pressing Intensity','Pressing Trap','Passing Style','Build Up','Chance Creation')
+AREA_REFERENCE_SOURCE='FMLibreEditor tactical_areas.rs + MatchLens team-bit catalogue; not direct UI witness'
 def parse(data,start):
  if start<0 or data[start:start+3]!=MARKER or start+7>len(data):raise ValueError('FAMILIARITY_MARKER')
  pos=start+3;n=struct.unpack_from('<I',data,pos)[0];pos+=4
@@ -38,7 +40,7 @@ def parse(data,start):
    code,val=struct.unpack_from('<BI',data,pos);pos+=5
    if not 1<=code<=20 or val>10000:raise ValueError('FAMILIARITY_OPTION_VALUE')
    options.append(dict(optionRaw=code,valueRaw=val,valuePercent=val/100))
-  areas.append(dict(areaRaw=i,areaReferenceLabel=AREAS[i],options=options))
+  areas.append(dict(areaRaw=i,areaReferenceLabel=AREAS[i],priorSessionCodeReferenceLabel=PREVIOUS_SESSION_CODE_LABELS[i],areaReferenceSource=AREA_REFERENCE_SOURCE,options=options))
  if pos+5>len(data):raise ValueError('FAMILIARITY_DATE')
  day,year=struct.unpack_from('<HH',data,pos)
  if not 1900<=year<=2100 or day&511>366:raise ValueError('FAMILIARITY_DATE')

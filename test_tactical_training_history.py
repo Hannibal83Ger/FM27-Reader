@@ -6,7 +6,7 @@ def table(n=8):
  return struct.pack('<I',n)+b''.join(struct.pack('<IBI',i+1,5,2)+row()+row(area=i%8) for i in range(n))
 class TacticalTrainingHistory(unittest.TestCase):
  def test_entry(self):
-  r=decode_entry(row());self.assertEqual(r['dayOfYearRaw'],120);self.assertEqual(r['areaReferenceLabel'],'Passing Style');self.assertEqual(r['tagRaw'],3212);self.assertEqual(r['weeksFactorRaw'],156)
+  r=decode_entry(row());self.assertEqual(r['dayOfYearRaw'],120);self.assertEqual(r['areaReferenceLabel'],'Line of Engagement');self.assertEqual(r['priorSessionCodeReferenceLabel'],'Passing Style');self.assertEqual(r['tagRaw'],3212);self.assertEqual(r['weeksFactorRaw'],156)
  def test_counted_history(self):
   r,end,total=discover(b'prefix'+table()+b'tail');self.assertEqual(len(r),8);self.assertEqual(total,16);self.assertEqual(end,len(b'prefix'+table()))
  def test_bad_framing(self):

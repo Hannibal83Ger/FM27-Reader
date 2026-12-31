@@ -13,12 +13,14 @@ MAX_SECTION=32*1024*1024
 MAX_PEOPLE=4096
 MAX_PER_PERSON=20_000
 MAX_TOTAL=2_000_000
-AREAS={0:'Passing Style',1:'Build Up',2:'Chance Creation',3:'In Possession Shape',4:'Line of Engagement',5:'Pressing Intensity',6:'Pressing Trap',7:'Out Of Possession Shape'}
+PREVIOUS_SESSION_CODE_LABELS={0:'Passing Style',1:'Build Up',2:'Chance Creation',3:'In Possession Shape',4:'Line of Engagement',5:'Pressing Intensity',6:'Pressing Trap',7:'Out Of Possession Shape'}
+AREAS={0:'Line of Engagement',1:'Pressing Intensity',2:'Pressing Trap',3:'Passing Style',4:'Build Up',5:'Chance Creation',6:'In Possession Shape',7:'Out Of Possession Shape'}
+AREA_REFERENCE_SOURCE='FMLibreEditor tactical_areas.rs / familiarity.rs + MatchLens team-bit catalogue; not direct UI witness'
 def decode_entry(raw):
  if len(raw)!=ENTRY.size:raise ValueError('TRAINING_HISTORY_ENTRY_SIZE')
  day,marker,tag,area,kind,option,age,shape,session,player,weeks=ENTRY.unpack(raw)
  if marker!=5 or day>365 or area>7:raise ValueError('TRAINING_HISTORY_ENTRY_MARKER')
- return dict(dayOfYearRaw=day,tagRaw=tag,areaRaw=area,areaReferenceLabel=AREAS[area],kindRaw=kind,optionRaw=option,ageFlagRaw=age,shapeFlagRaw=shape,sessionFactorRaw=session,playerFactorRaw=player,weeksFactorRaw=weeks)
+ return dict(dayOfYearRaw=day,tagRaw=tag,areaRaw=area,areaReferenceLabel=AREAS[area],priorSessionCodeReferenceLabel=PREVIOUS_SESSION_CODE_LABELS[area],areaReferenceSource=AREA_REFERENCE_SOURCE,kindRaw=kind,optionRaw=option,ageFlagRaw=age,shapeFlagRaw=shape,sessionFactorRaw=session,playerFactorRaw=player,weeksFactorRaw=weeks)
 def decode_table(data,start,count):
  if not 8<=count<=MAX_PEOPLE or start<4 or start>len(data)-9:raise ValueError('TRAINING_HISTORY_COUNT')
  rows={};pos=start;previous=0;total=0
