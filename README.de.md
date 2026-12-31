@@ -23,6 +23,12 @@ Der optionale Save-Adapter nutzt fmsave 0.26.3. Ausschließlich für den geteste
 
     python fusion_save.py --save "<PRIVATE_SAVE>.fm" --club-uid <UID> --team-id <TEAM_ID>
 
+## Archiv-Identitaet
+
+MatchLens v0.9.2: Rollen-Anweisungen, Geltungsbereiche, persoenliche Overrides und Gegneranweisungen bleiben als Rohdaten erhalten. Native Spieler- und Klub-Unique-IDs werden vor Spieltag- und Ergebnisabgleich explizit geprueft. Keine automatische Karriere-Verknuepfung, keine Spiel- oder privaten Daten im Repository.
+
+    python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
+
 ## Start
 
 Python 3.12+ (getestet 3.14). Optional fmsave mit `python -m pip install -r requirements.txt`. Alle Ausgaben in einen **persönlichen Ordner außerhalb des Repositories**. Befehle und Witnessformat im [englischen README](README.md).

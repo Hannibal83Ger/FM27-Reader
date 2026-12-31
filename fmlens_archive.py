@@ -294,6 +294,16 @@ def tactics(r,context):
     def blob():
         return r.take(max(0,r.u()-1)).hex()
 
+    def optional_array(fn,limit):
+        n = r.u()
+        check(n <= limit+1)
+        return None if n == 0 else [fn() for _ in range(n-1)]
+
+    def optional_blob(limit):
+        n = r.u()
+        check(n <= limit+1)
+        return None if n == 0 else r.take(n-1).hex()
+
     def definition(pool,fn):
         t = r.u()
         if not t:
@@ -309,8 +319,9 @@ def tactics(r,context):
     def position():
         def read():
             value = dict(positionMask=r.u(),auxiliary=r.b(),flags=r.b(),roleDuty=hex(r.unpack('Q')[0]))
-            array(lambda:(r.take(16),r.u(),r.u()),64)
-            array(lambda:(r.u(),r.take(8)),64)
+            # MatchLens v0.9.2 ArchiveTacticsBinaryCodec; raw fields only.
+            value['roleInstructions'] = optional_array(lambda:dict(roleKey=hex(r.unpack('Q')[0]),bits=hex(r.unpack('Q')[0]),markPosition=r.u(),markPlayer=r.v()),64)
+            value['applicability'] = optional_array(lambda:dict(instructionId=r.v(),roleMask=hex(r.unpack('Q')[0])),64)
             return value
         return definition(positions,read)
 
@@ -319,8 +330,8 @@ def tactics(r,context):
             value = dict(instructionsHex=blob(),styleKey=r.u(),nameHex=blob(),state=r.b(),
                          mentality=r.b(),phaseMappingHex=blob(),inPossession=array(position,11),
                          outOfPossession=array(position,11))
-            for _ in range(2):
-                array(lambda:(r.u(),array(position,11)),26)
+            for key in ('inPossessionOverrides','outOfPossessionOverrides'):
+                value[key] = optional_array(lambda:dict(personKey=r.u(),positions=array(position,11)),26)
             return value
         return definition(configs,read)
 
@@ -336,9 +347,9 @@ def tactics(r,context):
         if m & 4:
             team['command'] = config()
         if m & 8:
-            blob()
+            team['personalOppositionHex'] = optional_blob(78)
         if m & 16:
-            array(lambda:(r.u(),r.u()),25)
+            team['positionOpposition'] = optional_array(lambda:dict(positionKey=r.u(),packedInstructions=r.u()),25)
         if m & 32:
             reset = r.b()
             n = r.u() if reset else len(team['players'])

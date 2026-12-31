@@ -23,6 +23,12 @@ The optional save adapter uses fmsave 0.26.3. On the exact tested Game Pass buil
 
     python fusion_save.py --save "<PRIVATE_SAVE>.fm" --club-uid <UID> --team-id <TEAM_ID>
 
+## Archive identity evidence
+
+Preserves additional raw MatchLens v0.9.2 role-instruction, applicability, personal override and opposition fields; command and processing remain separate. The optional bridge uses unique native player IDs plus exact normalized names and native-club-ID translation to check fixture date and score. This is not an independent career binding; automatic career merges remain disabled. No game files or private data are shipped.
+
+    python fusion_match_identity.py --save <PRIVATE_SAVE>.fm --archive <PRIVATE_MATCH>.fmlens
+
 ## Quick start
 
 Python 3.12+ (3.14 tested). Optional save integration: `python -m pip install -r requirements.txt`. Source files otherwise use the standard library. Run these from the checked-out project; choose your own private local output directory, **outside the repository**. Existing output JSON files are never overwritten.
