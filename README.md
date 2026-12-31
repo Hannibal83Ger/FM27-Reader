@@ -1,6 +1,8 @@
-# FM27-Reader 2.0
+# LEO Fusion Reader
 
 A standalone, experimental, local read-only Football Manager 27 data reader used by LEO Coach. No game or save changes, injection, network tunnel, automatic plugin installation or telemetry. No official affiliation with Sports Interactive or SEGA. [Deutsch](README.de.md)
+
+Formerly FM27-Reader 2.0. The repository URL is unchanged.
 
 ## Authorship and AI disclosure
 
@@ -11,9 +13,15 @@ The project idea, football philosophy, requirements, product direction and proje
 - Windows x64, Game Pass / Microsoft Store build 27.2.1+2536568 (package 0.9.2701.0): the PE timestamp and image size are checked against the pinned profile before reading. Other builds are unsupported until separately verified.
 - Live roster, player attributes, contract candidates, tactics in and out of possession, selection and familiarity candidates; actual live observations and separate UI spot checks were performed in private development. Raw offsets, community mappings and tactic working-copy uncertainty remain explicitly marked TEST / COMMUNITY.
 - Training calendar: requires independent three-week screen evidence entered by the operator. Matching cells are evidence; additional weeks and unmapped raw codes remain candidates. Do not equate raw rest codes with vacation or infer individual training.
-- External fmsave 0.22.0: read-only save projections, distinct native unique ID versus save join UID. Identity needs exact club/team, unique UID, name, and date of birth; career binding remains unverified across live and saved sources.
+- External fmsave 0.26.3: read-only save projections, distinct native unique ID versus save join UID. Identity needs exact club/team, unique UID, name, and date of birth; career binding remains unverified across live and saved sources.
 - FMMatchLens v0.9.2: local file archive source. Complete FMLENS2 2.13 files are preserved byte-for-byte, SHA-256 deduplicated and indexed in a local SQLite catalog. Verified records expose sampled positions and raw events including unknown types. Framing-valid semantic failures remain RAW_FRAMING_ONLY; pending or incomplete files are not imported. This is not a guarantee of full game data or a reconstruction of missed events.
 - No native player/competition-ID conversion between MatchLens and saves is assumed. No claimed automatic live training, individual instructions or set-piece assignments. An experimental read is not proof of effective in-game state.
+
+## Save projection (Fusion)
+
+The optional save adapter uses fmsave 0.26.3. On the exact tested Game Pass build, the checked tactics parser accepts one additional stored set-piece marker; the upstream structural checks remain enabled. Private same-save comparison against 0.20.0 found matching core tactic, selection, set-piece, roster and fixture projections. This is not a general build certification or proof of active/live state. The upstream unknown-build and advisory checks are not suppressed. The public CLI emits counts only and writes no files. The historical 0.24 research remains under `experimental/`.
+
+    python fusion_save.py --save "<PRIVATE_SAVE>.fm" --club-uid <UID> --team-id <TEAM_ID>
 
 ## Quick start
 

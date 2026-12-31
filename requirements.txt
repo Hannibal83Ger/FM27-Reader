@@ -1,2 +1,2 @@
-# Optional: only for the save identity bridge
-fmsave==0.22.0
+# Optional: read-only save identity and tactic projection
+fmsave==0.26.3

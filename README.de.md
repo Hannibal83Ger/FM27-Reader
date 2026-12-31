@@ -1,6 +1,8 @@
-# FM27-Reader 2.0
+# LEO Fusion Reader
 
 Eigenständiger experimenteller, lokaler **Nur-Lese-Reader** für Football Manager 27, auch für LEO Coach. Keine Spiel-/Save-Änderung, keine Injektion, kein Tunnel, keine Telemetrie und keine automatische Plugin-Installation. [English / vollständige Befehle](README.md)
+
+Ehemals FM27-Reader 2.0; die Repository-Adresse bleibt unverändert.
 
 ## Urheberschaft und KI-Transparenz
 
@@ -11,9 +13,15 @@ Projektidee, Fußballphilosophie, Anforderungen, inhaltliche Ausrichtung und Pro
 - Windows x64, Game Pass 27.2.1+2536568 (0.9.2701.0), exakte PE-Build-Prüfung. Andere Builds sind nicht pauschal unterstützt.
 - Live-Kader, Attribute, Vertrags-, Taktik-, Aufstellungs- und Familiarity-Kandidaten. Einzelne Abgleiche mit der Oberfläche erfolgten privat; nicht alle Rohfelder oder Arbeitskopien sind bestätigt. Community-Mappings bleiben TEST / COMMUNITY.
 - Trainingskalender benötigt einen unabhängigen, manuell erfassten Bildschirmbeleg für drei Wochen. Unbekannte Rohcodes werden nicht umgedeutet; weitere Wochen bleiben Kandidaten.
-- Save über fmsave 0.22.0 (separate Installation). Save-Join-UID, native Unique-ID und Live-Person-ID sind verschiedene Schlüssel; Spielerzuordnung nur mit eindeutiger ID, Name und Geburtsdatum sowie Klub/Team. Live-Karriere-UUID ist nicht belegt.
+- Save über fmsave 0.26.3 (separate Installation). Save-Join-UID, native Unique-ID und Live-Person-ID sind verschiedene Schlüssel; Spielerzuordnung nur mit eindeutiger ID, Name und Geburtsdatum sowie Klub/Team. Live-Karriere-UUID ist nicht belegt.
 - MatchLens v0.9.2 als getrennte Quelle: vollständige FMLENS2-2.13-Archive verlustfrei, SHA-256-dedupliziert, SQLite-Katalog; Positions-/Ereignisdaten nur soweit dekodierbar. Rohcodes bleiben erhalten. Framing-gültige Dateien mit Decoderlücken werden RAW_FRAMING_ONLY archiviert; offene oder unvollständige Dateien werden übersprungen.
 - Kein blindes Verknüpfen zwischen MatchLens und Save, keine Zusicherung fehlender Daten, individueller Anweisungen oder Standards. Keine fremden Spielstände oder Matchdaten enthalten.
+
+## Save-Projektion (Fusion)
+
+Der optionale Save-Adapter nutzt fmsave 0.26.3. Ausschließlich für den getesteten Game-Pass-Build wird ein zusätzlicher gespeicherter Standards-Marker akzeptiert; alle Strukturprüfungen bleiben aktiv. Der private A/B-Abgleich mit 0.20.0 zeigte identische Kernprojektionen für Taktik, Aufstellung, Standards, Kader und Begegnungen. Keine allgemeine Build-Freigabe oder Behauptung über die aktive Live-Taktik. Die CLI gibt nur Anzahlen aus und schreibt keine Dateien.
+
+    python fusion_save.py --save "<PRIVATE_SAVE>.fm" --club-uid <UID> --team-id <TEAM_ID>
 
 ## Start
 
